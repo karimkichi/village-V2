@@ -1,4 +1,6 @@
-fn village_quests_talk(game: &mut crate::game::Game<'_>, profession: &str, villager: bool) {
+fn village_quests_talk(game: &mut crate::game::Game<'_>, state: &crate::game::trading::MerchantState) {
+    let profession: &str = &state.session.profession;
+    let villager = state.mob.is_some();
     const ID: &str = "village_quests";
     const RANKS: [&str; 4] = ["Новичок", "Помощник", "Мастер", "Легенда"];
     const NEED: [u32; 4] = [16, 64, 256, 1000];

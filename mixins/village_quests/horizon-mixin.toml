@@ -13,8 +13,7 @@ target = "horizon_client::game::trading::Game<'_>::open_merchant_state"
 helper = "talk.rs"
 bindings = [
   { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
-  { name = "profession", ty = "&str", value = "&state.session.profession" },
-  { name = "villager", ty = "bool", value = "state.mob.is_some()" },
+  { name = "state", ty = "&crate::game::trading::MerchantState", value = "&state" },
 ]
 
 [[injection]]
